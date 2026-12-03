@@ -195,7 +195,7 @@ function abaCargo(c) {
     const outros = x.cargos.filter((id) => id !== c.id).map((id) => acharCargo(id).curto);
     return `<div class="item-ck ${m ? 'ok' : ''}">
       <input type="checkbox" id="mk_${v.id}_${x.k}" ${m ? 'checked' : ''} onchange="marcarItem('${v.id}','${x.k}',this.checked,'${esc(c.nome)}')">
-      <label class="txt" for="mk_${v.id}_${x.k}">${esc(x.it.i)}
+      <label class="txt" for="mk_${v.id}_${x.k}">${escP(x.it.i)}
         <span class="quem">${x.it.o !== 'T' ? 'Só para ' + ORIGENS[x.it.o].nome.toLowerCase() + ' · ' : ''}${outros.length ? 'Junto com ' + esc(outros.join(', ')) : 'Só este cargo'}</span>
         ${m ? `<span class="marca-em">Feito em ${dataBR(m.data)}${m.por ? ' por ' + esc(m.por) : ''}</span>` : ''}
       </label></div>`;
@@ -261,7 +261,7 @@ function abaCargo(c) {
               ${doFase.map((x) => {
                 const outros = x.cargos.filter((id) => id !== c.id).map((id) => acharCargo(id).curto);
                 return `<div class="item-ck"><div style="width:17px;flex:none;color:var(--laranja)">▪</div>
-                  <div class="txt">${esc(x.it.i)}<span class="quem">${x.it.o === 'T' ? 'Todos os veículos' : 'Só ' + ORIGENS[x.it.o].nome.toLowerCase()}${outros.length ? ' · junto com ' + esc(outros.join(', ')) : ''}</span></div></div>`;
+                  <div class="txt">${escP(x.it.i)}<span class="quem">${x.it.o === 'T' ? 'Todos os veículos' : 'Só ' + ORIGENS[x.it.o].nome.toLowerCase()}${outros.length ? ' · junto com ' + esc(outros.join(', ')) : ''}</span></div></div>`;
               }).join('')}
               <div class="passa-caixa"><b>A fase só termina quando:</b> ${esc(f.passa)}</div>
             </div>
@@ -340,7 +340,7 @@ function verDia(data) {
   });
   abrirModal(`Concluído em ${dataBR(data)}`, linhas.length ? `<div class="lista-proximos">${linhas.map(({ v, x, m }, i) => `
     <div class="pr-item clicavel" data-dia="${i}"><div class="ponto" style="background:var(--verde)"></div>
-      <div class="pr-texto"><div class="t">${esc(x.it.i)}</div>
+      <div class="pr-texto"><div class="t">${escP(x.it.i)}</div>
       <div class="s">${esc(nomeVeiculo(v))} · fase ${x.f.n}: ${esc(x.f.t)}${m.por ? ' · por ' + esc(m.por) : ''}</div></div></div>`).join('')}</div>`
     : '<p class="fraco">Nenhum item concluído neste dia.</p>', [{ texto: 'Fechar', acao: fecharModal }]);
   $$('[data-dia]').forEach((el) => { el.onclick = () => { const l = linhas[+el.dataset.dia]; fecharModal(); irChecklist(l.v.id, [l.x.f.n]); }; });

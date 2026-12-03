@@ -77,6 +77,7 @@ const FASES = [
     passa: 'Veículo de volta, com fotos de saída e chegada e serviço conferido.',
     grupos: [
       { t: 'Antes de sair', itens: [
+        { i: 'PRIORIDADE: Conferir o nível de combustível antes de movimentar o veículo, em qualquer carro e qualquer origem (estoque, consignado ou zero km); tanque insuficiente para o trajeto é abastecido antes da saída', q: 'Motorista / Consultor', o: 'T' },
         { i: 'Solicitação registrada: destino, serviço, prazo e quem recebe no destino', q: 'Quem pediu o translado / Motorista', o: 'T' },
         { i: 'CNH válida, documento do veículo e licenciamento em mãos; rota e rodízio conferidos', q: 'Motorista', o: 'T' },
         { i: 'Fotos do veículo por fora, dos detalhes que mereçam destaque (defeitos, alterações, marcas, estado externo, acessórios e pneus), do interior e do painel com km e combustível', q: 'Motorista', o: 'T' },

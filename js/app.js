@@ -4,6 +4,11 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Item marcado com o prefixo PRIORIDADE: ganha o selo vermelho.
+const escP = (s) => { const t = String(s ?? ''); return /^PRIORIDADE:\s*/.test(t)
+  ? '<span class="selo-pri">PRIORIDADE</span>' + esc(t.replace(/^PRIORIDADE:\s*/, ''))
+  : esc(t); };
+
 const moeda = (v) => (v === '' || v == null || isNaN(v)) ? '' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const MES_CURTO = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -627,7 +632,7 @@ function abaChecklist(v) {
               const m = v.concluido[k];
               return `<div class="item-ck ${m ? 'ok' : ''}">
                 <input type="checkbox" id="ck_${k}" data-ck="${k}" ${m ? 'checked' : ''}>
-                <label class="txt" for="ck_${k}">${esc(it.i)}
+                <label class="txt" for="ck_${k}">${escP(it.i)}
                   <span class="quem">${esc(it.q)}${it.o !== 'T' ? ' · só para ' + ORIGENS[it.o].nome.toLowerCase() : ''}</span>
                   ${m ? `<span class="marca-em">Feito em ${dataBR(m.data)}</span>` : ''}
                 </label></div>`;
@@ -1115,7 +1120,7 @@ function telaProcesso() {
           </div>
           ${f.grupos.map((g) => `<div class="sub-grupo">${esc(g.t)}</div>
             ${g.itens.map((it) => `<div class="item-ck"><div style="width:17px;flex:none"></div>
-              <div class="txt">${esc(it.i)}<span class="quem">${esc(it.q)} · ${it.o === 'T' ? 'todos os veículos' : ORIGENS[it.o].nome}</span></div></div>`).join('')}`).join('')}
+              <div class="txt">${escP(it.i)}<span class="quem">${esc(it.q)} · ${it.o === 'T' ? 'todos os veículos' : ORIGENS[it.o].nome}</span></div></div>`).join('')}`).join('')}
           <div class="passa-caixa"><b>Só passa para a próxima fase quando:</b> ${esc(f.passa)}</div>
         </div>
       </div>`).join('')}`;
